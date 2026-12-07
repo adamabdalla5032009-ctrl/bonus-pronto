@@ -8,6 +8,12 @@
 <meta property="og:title" content="Quali bonus ti spettano nel 2027? Scoprilo in 2 minuti">
 <meta property="og:description" content="Assegno Unico, bonus nido, bonus mamme, sconti in bolletta e altri. 10 domande, risultato gratis, senza SPID.">
 <meta property="og:image" content="https://adamabdalla5032009-ctrl.github.io/bonus-pronto/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Bonus Pronto: scopri in 2 minuti quali bonus ti spettano nel 2027">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Bonus Pronto">
 <meta property="og:url" content="https://adamabdalla5032009-ctrl.github.io/bonus-pronto/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -869,6 +875,8 @@ function count(k){
 }
 function countVisit(){
   if(!onPublicSite()) return;
+  /* una sola riga per la home nelle statistiche: il gruppo di provenienza lo registra l'evento "da-…" */
+  window.goatcounter=Object.assign(window.goatcounter||{},{path:p=>String(p).replace(/\?.*$/,"")});
   const s=document.createElement("script");
   s.async=true; s.src="https://gc.zgo.at/count.js"; s.dataset.goatcounter=GC_URL;
   s.onload=()=>{gcQueue.forEach(f=>{try{f();}catch(e){}}); gcQueue=[];};
@@ -1065,7 +1073,7 @@ function orderId(){let id=localStorage.getItem("bp_order");if(!id){id="BP"+Math.
 const waLink=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
 let payWay="paypal";
 function updatePay(){
-  const oid=orderId(), found=R&&R.list.length?` (il test mi ha trovato ${R.si.length+R.forse.length} bonus)`:"";
+  const oid=orderId(), found=R&&R.list.length?` (il test mi ha trovato ${R.si.length} bonus${R.forse.length?` + ${R.forse.length} da verificare`:""})`:"";
   const msg=payWay==="paypal"?`Ciao! 🎁 Vorrei sbloccare l'elenco completo di Bonus Pronto (${CONFIG.prezzo}€)${found}. Ordine ${oid}. Pago con PayPal.`
                              :`Ciao! 🎁 Vorrei sbloccare l'elenco completo di Bonus Pronto (${CONFIG.prezzo}€)${found}. Ordine ${oid}. Mi mandi i dati per il bonifico?`;
   $("#btnWa").href=waLink(msg);
